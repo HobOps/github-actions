@@ -111,7 +111,7 @@ jobs:
       - name: Resolve environment from git ref
         if: inputs.environment == ''
         id: get-environment
-        uses: HobOps/github-actions/get-environment@v1
+        uses: HobOps/github-actions/get-environment@2fe497c7922375d06b0b9e1d69005f3d9a226dd5 # main
         with:
           ref: ${{ github.ref }}
           ref_type: ${{ github.ref_type }}
@@ -180,14 +180,14 @@ jobs:
 
       - name: GCR login
         if: inputs.push
-        uses: HobOps/github-actions/gcr-login@v1
+        uses: HobOps/github-actions/gcr-login@2fe497c7922375d06b0b9e1d69005f3d9a226dd5 # main
         with:
           credentials_json: ${{ secrets.gcp_credentials_json }}
 
       - name: Check if image tag exists in GCR
         if: inputs.push
         id: check-image
-        uses: HobOps/github-actions/check-if-image-exists-in-gcr@v1
+        uses: HobOps/github-actions/check-if-image-exists-in-gcr@2fe497c7922375d06b0b9e1d69005f3d9a226dd5 # main
         with:
           docker_repo: ${{ inputs.docker_repo }}
           docker_image: ${{ inputs.image_name }}
@@ -197,7 +197,7 @@ jobs:
       - name: Build and push to GCR
         if: inputs.push && steps.check-image.outputs.run_build == 'true'
         id: build-and-push
-        uses: HobOps/github-actions/build-and-push@v1
+        uses: HobOps/github-actions/build-and-push@2fe497c7922375d06b0b9e1d69005f3d9a226dd5 # main
         with:
           environment: ${{ steps.resolve-env.outputs.environment }}
           docker_repo: ${{ inputs.docker_repo }}
